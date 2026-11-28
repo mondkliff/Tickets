@@ -7,7 +7,9 @@ import {
   getFirestore, collection, doc, getDoc, setDoc, updateDoc, onSnapshot, query, where,
   orderBy, limit, runTransaction, writeBatch, arrayUnion, deleteField
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js";
+import { firebaseConfig } from "./firebase-config.js?v=2";
+
+window.__appLoaded = true;
 
 /* ============================== קבועים ============================== */
 const ROLE = { rep: "נציג", shift: "אחמ״ש", head: "ראש מוקד", admin: "מנהל מערכת" };
@@ -331,6 +333,7 @@ function dismissReminder() {
 
 /* ============================== תצוגות ============================== */
 function show(id) {
+  $("#boot").classList.add("hidden");
   ["loginView", "setupView", "blockedView", "appView"].forEach((v) => $("#" + v).classList.toggle("hidden", v !== id));
 }
 function blocked(msg) { $("#blockedMsg").textContent = msg; show("blockedView"); }
@@ -868,7 +871,9 @@ function stopListeners() {
   closeModal(); dismissReminder();
 }
 
+let authSeen = false;
 async function boot(user) {
+  authSeen = true;
   stopListeners();
   S.user = user; S.profile = null;
   if (!user) { show("loginView"); return; }
@@ -947,5 +952,8 @@ if (!CONFIG_OK) {
   show("loginView");
   $("#configWarn").classList.remove("hidden");
 } else {
-  onAuthStateChanged(auth, boot);
+  onAuthStateChanged(auth, boot, (e) => window.showBootErr?.(errMsg(e)));
+  setTimeout(() => {
+    if (!authSeen) window.showBootErr?.("אין תגובה מ-Firebase. בדוק את הערכים ב-firebase-config.js ואת החיבור לאינטרנט.");
+  }, 8000);
 }

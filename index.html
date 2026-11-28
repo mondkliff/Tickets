@@ -8,6 +8,14 @@
 </head>
 <body>
 
+<!-- טעינה / שגיאות אתחול (מוצג עד שהאפליקציה עולה) -->
+<section id="boot" class="center-view">
+  <div class="card login-card">
+    <h1>🛠️ מוקד תקלות</h1>
+    <p id="bootMsg">טוען…</p>
+  </div>
+</section>
+
 <!-- התחברות -->
 <section id="loginView" class="center-view hidden">
   <form class="card login-card" data-form="login">
@@ -70,6 +78,29 @@
 
 <div id="toasts"></div>
 
-<script type="module" src="app.js"></script>
+<script>
+  // מציג שגיאות אתחול על המסך במקום להשאיר דף ריק
+  window.showBootErr = function (msg) {
+    var boot = document.getElementById("boot");
+    var el = document.getElementById("bootMsg");
+    if (!boot || !el || boot.classList.contains("hidden")) return;
+    el.className = "err";
+    el.textContent = msg;
+  };
+  window.addEventListener("error", function (e) {
+    if (e.target && e.target.src) window.showBootErr("לא ניתן לטעון את הקובץ: " + e.target.src.split("/").pop() + " (בדוק ששמו נכון ושהועלה לריפו)");
+    else window.showBootErr("שגיאה: " + (e.message || "לא ידועה"));
+  }, true);
+  window.addEventListener("unhandledrejection", function (e) {
+    window.showBootErr("שגיאה: " + ((e.reason && e.reason.message) || e.reason));
+  });
+  setTimeout(function () {
+    if (window.__appLoaded) return;
+    window.showBootErr(location.protocol === "file:"
+      ? "האתר נפתח כקובץ מקומי (file://) והדפדפן חוסם את זה. יש לפתוח אותו דרך כתובת GitHub Pages (https://…github.io/…)."
+      : "קבצי האתר לא נטענו. בדוק ש-firebase-config.js כולל את המילה export לפני const firebaseConfig, ושהחיבור לאינטרנט (gstatic.com) לא חסום.");
+  }, 4000);
+</script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
