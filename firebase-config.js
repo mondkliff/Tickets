@@ -1,7 +1,7 @@
 // הדבק כאן את ההגדרות של אפליקציית ה-Web מתוך Firebase Console
 // (Project settings → Your apps → Web app → SDK setup and configuration → Config)
 // המפתח הזה אינו סודי — האבטחה נעשית דרך firestore.rules.
-const firebaseConfig = {
+export const firebaseConfig = {
     
     apiKey: "AIzaSyBTpuo8KGIYjM8Bksil9-vPPZ0mqwaIWMw",
     
