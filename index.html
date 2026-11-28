@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מוקד תקלות</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- התחברות -->
+<section id="loginView" class="center-view hidden">
+  <form class="card login-card" data-form="login">
+    <h1>🛠️ מוקד תקלות</h1>
+    <div id="configWarn" class="alert hidden">
+      קובץ <b>firebase-config.js</b> עדיין לא מולא. עקוב אחרי ההוראות ב-README.
+    </div>
+    <label>שם משתמש<input type="text" name="username" id="loginUser" required autocomplete="username" autocapitalize="none" dir="ltr"></label>
+    <label>סיסמה<input type="password" name="password" required autocomplete="current-password" dir="ltr"></label>
+    <div id="loginErr" class="err"></div>
+    <button class="btn primary block" type="submit">התחברות</button>
+  </form>
+</section>
+
+<!-- הגדרת מנהל ראשון -->
+<section id="setupView" class="center-view hidden">
+  <form class="card login-card" data-form="setup">
+    <h1>הגדרה ראשונית</h1>
+    <p>עדיין אין מנהל מערכת. המשתמש שהתחברת איתו יהפוך למנהל המערכת, ומשם תוכל להוסיף את שאר העובדים.</p>
+    <label>השם שלך<input type="text" name="name" required></label>
+    <button class="btn primary block" type="submit">צור מנהל מערכת</button>
+    <button class="btn block" type="button" data-act="logout">התנתקות</button>
+  </form>
+</section>
+
+<!-- חסום -->
+<section id="blockedView" class="center-view hidden">
+  <div class="card login-card">
+    <h1>אין גישה</h1>
+    <p id="blockedMsg"></p>
+    <button class="btn block" type="button" data-act="logout">התנתקות</button>
+  </div>
+</section>
+
+<!-- האפליקציה -->
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="brand">🛠️ מוקד תקלות</div>
+    <nav id="tabs" class="tabs"></nav>
+    <div class="top-right">
+      <span id="userChip" class="chip"></span>
+      <button class="btn small" id="notifBtn" data-act="notif"></button>
+      <button class="btn small" data-act="changePw">סיסמה</button>
+      <button class="btn small" data-act="logout">התנתקות</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<!-- חלון -->
+<div id="modal" class="overlay hidden">
+  <div class="modal">
+    <button class="x" data-act="closeModal" aria-label="סגור">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- תזכורת -->
+<div id="reminder" class="overlay hidden"></div>
+
+<div id="toasts"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
