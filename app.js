@@ -333,7 +333,7 @@ function dismissReminder() {
 
 /* ============================== תצוגות ============================== */
 function show(id) {
-  $("#boot").classList.add("hidden");
+  $("#boot")?.classList.add("hidden");
   ["loginView", "setupView", "blockedView", "appView"].forEach((v) => $("#" + v).classList.toggle("hidden", v !== id));
 }
 function blocked(msg) { $("#blockedMsg").textContent = msg; show("blockedView"); }
